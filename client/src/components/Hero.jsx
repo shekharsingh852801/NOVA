@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PlayIcon, ArrowIcon, ChevronIcon } from "./Icons.jsx";
+import { PlayIcon, ArrowIcon } from "./Icons.jsx";
 import { gsap, prefersReducedMotion, useMagnetic } from "../utils/motion.js";
 
 const fallbackLaunchSlides = [
@@ -137,14 +137,6 @@ export default function Hero({ onWatchVideo, content }) {
       </div>
 
       <div className="hero__controls" role="group" aria-label="Hero banner controls">
-        <button
-          className="hero__control"
-          type="button"
-          aria-label="Previous banner"
-          onClick={() => setActiveSlide((activeIndex - 1 + slides.length) % slides.length)}
-        >
-          <ChevronIcon direction="left" />
-        </button>
         <div className="hero__indicators" role="group" aria-label="Choose a banner">
           {slides.map((slide, index) => (
             <button
@@ -157,14 +149,6 @@ export default function Hero({ onWatchVideo, content }) {
             />
           ))}
         </div>
-        <button
-          className="hero__control"
-          type="button"
-          aria-label="Next banner"
-          onClick={() => setActiveSlide((activeIndex + 1) % slides.length)}
-        >
-          <ChevronIcon direction="right" />
-        </button>
       </div>
 
       <div className="hero__scroll" aria-hidden="true">
