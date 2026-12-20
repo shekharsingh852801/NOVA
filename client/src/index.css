@@ -418,6 +418,8 @@ h1, h2, h3, p {
   left: 0;
 }
 @media (min-width: 681px) {
+  .hero__content { padding-bottom: clamp(72px, 12vh, 112px); }
+  .hero__heading { font-size: clamp(38px, 4.6vw, 58px); }
   .hero__controls { bottom: 4px; }
 }
 
