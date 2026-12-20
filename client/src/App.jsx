@@ -317,6 +317,23 @@ function Storefront() {
     }
   };
 
+  const renderHomepageSections = (sections) => {
+    const visibleSections = sections.filter((section) => !homepageSectionPreview || section.id === homepageSectionPreview);
+    return visibleSections.map((section, index) => {
+      const nextSection = visibleSections[index + 1];
+      if (section.id === "hero" && nextSection?.id === "featureBar") {
+        return (
+          <div className="home-hero" key="hero-feature-bar">
+            {renderHomepageSection(section)}
+            {renderHomepageSection(nextSection)}
+          </div>
+        );
+      }
+      if (section.id === "featureBar" && visibleSections[index - 1]?.id === "hero") return null;
+      return renderHomepageSection(section);
+    });
+  };
+
   useEffect(() => {
     const section = pathname === "" ? params.get("section") : null;
     if (!section) return undefined;
@@ -444,13 +461,13 @@ function Storefront() {
           ) : homepagePreviewToken && !homepageContent ? (
             <p className="homepage-preview-message" role="status">Loading draft preview…</p>
           ) : homepageContent ? (
-            homepageContent.sections
-              .filter((section) => !homepageSectionPreview || section.id === homepageSectionPreview)
-              .map(renderHomepageSection)
+            renderHomepageSections(homepageContent.sections)
           ) : (
             <>
-              <Hero onWatchVideo={() => setFilmOpen(true)} />
-              <FeatureBar />
+              <div className="home-hero">
+                <Hero onWatchVideo={() => setFilmOpen(true)} />
+                <FeatureBar />
+              </div>
               <NewArrivals
                 products={products.filter((item) => item.newArrival || item.featured).slice(0, 5)}
                 loading={productsLoading}

@@ -122,9 +122,6 @@ export default function Hero({ onWatchVideo, content }) {
               </span>
             ))}
           </h1>
-          <p className="hero__subtext reveal-up stagger-2 is-revealed">
-            {currentSlide.description}
-          </p>
           <div className="hero__actions reveal-up stagger-3 is-revealed">
             <a ref={ctaRef} href={currentSlide.primaryHref} className="btn btn--light btn--magnetic">
               {currentSlide.primaryLabel} <ArrowIcon />

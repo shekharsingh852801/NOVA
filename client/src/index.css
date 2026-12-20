@@ -230,6 +230,9 @@ h1, h2, h3, p {
   justify-content: space-between;
   gap: 24px;
 }
+.navbar--overlay .navbar__inner {
+  padding-inline: clamp(24px, 5vw, 80px);
+}
 .navbar__logo {
   font-family: var(--font-display);
   font-size: 22px;
@@ -283,9 +286,12 @@ h1, h2, h3, p {
    ========================================================= */
 .hero {
   position: relative;
-  min-height: clamp(300px, 40vw, 560px);
+  height: calc(100vh - 31px);
+  height: calc(100svh - 31px);
+  min-height: min(300px, calc(100vh - 31px));
+  min-height: min(300px, calc(100svh - 31px));
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   overflow: hidden;
 }
 .hero__image {
@@ -316,7 +322,8 @@ h1, h2, h3, p {
   max-width: var(--container);
   width: 100%;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(24px, 5vw, 80px) clamp(72px, 14vh, 128px);
+  filter: opacity(0.94);
 }
 .hero__slide-copy {
   opacity: 1;
@@ -340,8 +347,9 @@ h1, h2, h3, p {
 }
 .hero__subtext {
   color: var(--muted-on-dark);
-  max-width: 440px;
-  font-size: 11px;
+  max-width: 500px;
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.55;
   margin-bottom: 22px;
 }
 .hero__actions {
@@ -350,11 +358,15 @@ h1, h2, h3, p {
   gap: 20px;
   flex-wrap: wrap;
 }
+.hero__actions .btn {
+  padding: 12px 20px;
+  font-size: 12px;
+}
 .hero__controls {
   position: absolute;
   z-index: 2;
   bottom: 24px;
-  left: max(24px, calc((100vw - var(--container)) / 2 + 24px));
+  left: max(clamp(24px, 5vw, 80px), calc((100vw - var(--container)) / 2 + clamp(24px, 5vw, 80px)));
   display: flex;
   align-items: center;
   gap: 12px;
@@ -394,7 +406,7 @@ h1, h2, h3, p {
 }
 .hero__scroll {
   position: absolute;
-  right: 40px;
+  right: clamp(24px, 5vw, 80px);
   bottom: 36px;
   display: flex;
   flex-direction: column;
@@ -410,6 +422,17 @@ h1, h2, h3, p {
   background: linear-gradient(var(--muted-on-dark), transparent);
 }
 
+.home-hero {
+  position: relative;
+}
+.home-hero > .marquee {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 64px;
+  left: 0;
+}
+
 /* =========================================================
    Feature bar
    ========================================================= */
@@ -417,7 +440,7 @@ h1, h2, h3, p {
   max-width: var(--container);
   margin: 0 auto;
   padding: 10px 24px;
-  display: grid;
+  display: none;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   border-bottom: 1px solid var(--line-on-dark);
