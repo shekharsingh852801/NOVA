@@ -41,6 +41,7 @@ export default function Hero({ onWatchVideo, content }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const firstSlide = {
     image: content?.image || "/hero-banner.jpg",
+    mobileImage: content?.mobileImage || "",
     alt: content?.alt || "Streetwear model in a dark hoodie against an urban background",
     eyebrow: content?.eyebrow || "New Drop",
     heading: content?.heading || "Modern Fits for a\nBetter Tomorrow",
@@ -100,14 +101,16 @@ export default function Hero({ onWatchVideo, content }) {
     <section id="top" className="hero" ref={sectionRef} aria-label="Homepage hero" aria-roledescription="carousel">
       <div className="hero__media" ref={mediaRef}>
         {slides.map((slide, index) => (
-          <img
-            className={`hero__image${activeIndex === index ? " hero__image--active" : ""}`}
-            key={`hero-image-${index}`}
-            src={slide.image}
-            alt={activeIndex === index ? slide.alt : ""}
-            aria-hidden={activeIndex !== index}
-            loading={activeIndex === index ? "eager" : "lazy"}
-          />
+          <picture className="hero__picture" key={`hero-image-${index}`}>
+            {slide.mobileImage && <source media="(max-width: 680px)" srcSet={slide.mobileImage} />}
+            <img
+              className={`hero__image${activeIndex === index ? " hero__image--active" : ""}`}
+              src={slide.image}
+              alt={activeIndex === index ? slide.alt : ""}
+              aria-hidden={activeIndex !== index}
+              loading={activeIndex === index ? "eager" : "lazy"}
+            />
+          </picture>
         ))}
       </div>
       <div className="hero__scrim" aria-hidden="true" />

@@ -264,7 +264,8 @@ function SectionFields({ section, update, upload }) {
       return <div className="homepage-fields">
         <div className="homepage-list-editor">
           <div className="homepage-list-heading"><h4>Lead banner</h4></div>
-          {image('image', 'Banner image')}
+          {image('mobileImage', 'Phone banner image')}
+          {image('image', 'Desktop banner image')}
           {field('alt', 'Image description')}
           {field('eyebrow', 'Eyebrow')}
           {field('heading', 'Heading', { multiline: true })}
@@ -274,7 +275,8 @@ function SectionFields({ section, update, upload }) {
           {field('secondaryLabel', 'Video button label')}
         </div>
         {list('slides', 'Product launch slides', [
-          { key: 'image', label: 'Banner image', type: 'image' },
+          { key: 'mobileImage', label: 'Phone banner image', type: 'image' },
+          { key: 'image', label: 'Desktop banner image', type: 'image' },
           { key: 'alt', label: 'Image description' },
           { key: 'eyebrow', label: 'Eyebrow', placeholder: 'New Arrival' },
           { key: 'heading', label: 'Product headline', type: 'textarea' },

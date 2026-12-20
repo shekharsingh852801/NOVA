@@ -18,6 +18,26 @@ test("homepage defaults satisfy the content contract", () => {
   assert.equal(defaultHomepageContent.sections.find((section) => section.id === "hero").slides.length, 3);
 });
 
+test("hero banners accept optional phone images and keep legacy desktop images", () => {
+  const content = structuredClone(defaultHomepageContent);
+  const hero = content.sections.find((section) => section.id === "hero");
+  delete hero.mobileImage;
+  hero.slides.forEach((slide) => { delete slide.mobileImage; });
+
+  const legacy = normalizeHomepageContent(content);
+  const normalizedHero = legacy.sections.find((section) => section.id === "hero");
+  assert.equal(normalizedHero.mobileImage, "");
+  assert.ok(normalizedHero.slides.every((slide) => slide.mobileImage === ""));
+
+  hero.mobileImage = "/uploads/phone-banner.webp";
+  hero.slides[0].mobileImage = "https://example.com/phone-slide.webp";
+  const result = homepageSchema.safeParse(content);
+  assert.equal(result.success, true, result.success ? "" : result.error.message);
+
+  hero.mobileImage = "javascript:alert(1)";
+  assert.equal(homepageSchema.safeParse(content).success, false);
+});
+
 test("homepage content rejects missing or duplicate sections", () => {
   const duplicate = structuredClone(defaultHomepageContent);
   duplicate.sections[1].id = "hero";

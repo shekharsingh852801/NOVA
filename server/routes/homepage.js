@@ -12,6 +12,7 @@ const imageUrl = z.string().trim().min(1).max(2000).refine(
   (value) => value.startsWith("/") && !value.startsWith("//") || /^https?:\/\/\S+$/i.test(value),
   "Image must be a local path or an HTTP(S) URL"
 );
+const optionalImageUrl = z.union([z.literal(""), imageUrl]).default("");
 const link = text(500).refine(
   (value) => value === "" || value.startsWith("#") && !/^#\s*javascript:/i.test(value) || value.startsWith("/") && !value.startsWith("//") || /^[a-z0-9][a-z0-9/_?=&%.-]*$/i.test(value) || /^https?:\/\/\S+$/i.test(value),
   "Link must be an internal path or an HTTP(S) URL"
@@ -65,6 +66,7 @@ const sharedSection = {
 };
 const heroSlide = z.object({
   image: imageUrl,
+  mobileImage: optionalImageUrl,
   alt: text(300),
   eyebrow: text(100),
   heading: text(180).min(1),
@@ -75,7 +77,7 @@ const heroSlide = z.object({
 const defaultHeroSlides = defaultHomepageContent.sections.find((section) => section.id === "hero").slides;
 const sectionSchemas = [
   z.object({
-    ...sharedSection, id: z.literal("hero"), image: imageUrl, alt: text(300), eyebrow: text(100),
+    ...sharedSection, id: z.literal("hero"), image: imageUrl, mobileImage: optionalImageUrl, alt: text(300), eyebrow: text(100),
     heading: text(180).min(1), description: text(600), primaryLabel: text(80).min(1),
     primaryHref: link, secondaryLabel: text(80), slides: z.array(heroSlide).max(9).default(defaultHeroSlides),
   }).strict(),
