@@ -32,10 +32,13 @@ export default function FeatureBar({ content }) {
 
     marquee.classList.add("is-js");
     const tween = gsap.to(track, { xPercent: -50, ease: "none", duration: BASE_DURATION, repeat: -1 });
+    const speed = { value: 1 };
 
     let raf = 0;
+    let speedTween;
     let lastY = window.scrollY;
     let lastTime = performance.now();
+    const applySpeed = () => tween.timeScale(speed.value);
     const onScroll = () => {
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
@@ -46,8 +49,8 @@ export default function FeatureBar({ content }) {
         lastY = window.scrollY;
         lastTime = now;
         const timeScale = Math.min(1 + velocity * 3, MAX_TIME_SCALE);
-        gsap.to(tween, { timeScale, duration: 0.4, overwrite: true, onComplete: () => {
-          gsap.to(tween, { timeScale: 1, duration: 1.2, overwrite: true });
+        speedTween = gsap.to(speed, { value: timeScale, duration: 0.4, overwrite: true, onUpdate: applySpeed, onComplete: () => {
+          speedTween = gsap.to(speed, { value: 1, duration: 1.2, overwrite: true, onUpdate: applySpeed });
         } });
       });
     };
@@ -56,8 +59,9 @@ export default function FeatureBar({ content }) {
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (raf) window.cancelAnimationFrame(raf);
+      speedTween?.kill();
       tween.kill();
-      gsap.set(track, { xPercent: 0, timeScale: 1 });
+      gsap.set(track, { xPercent: 0 });
       marquee.classList.remove("is-js");
     };
   }, []);
