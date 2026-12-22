@@ -42,6 +42,7 @@ export const defaultHomepageContent = {
       id: "hero",
       enabled: true,
       image: "/hero-banner.jpg",
+      mobileImage: "",
       alt: "Streetwear model in a dark hoodie against an urban background",
       eyebrow: "New Drop",
       heading: "Modern Fits for a\nBetter Tomorrow",
@@ -52,6 +53,7 @@ export const defaultHomepageContent = {
       slides: [
         {
           image: "https://images.unsplash.com/photo-1581322929500-043ae5f512d5?auto=format&fit=crop&w=2000&q=85",
+          mobileImage: "",
           alt: "Model wearing a cropped hoodie",
           eyebrow: "New Arrival",
           heading: "Meet the Studio\nCropped Hoodie",
@@ -61,6 +63,7 @@ export const defaultHomepageContent = {
         },
         {
           image: "https://images.unsplash.com/photo-1789938581122-d2af11a5d55a?auto=format&fit=crop&w=2000&q=85",
+          mobileImage: "",
           alt: "Model wearing utility cargo trousers",
           eyebrow: "New Arrival",
           heading: "Utility, Made\nfor Every Day",
@@ -70,6 +73,7 @@ export const defaultHomepageContent = {
         },
         {
           image: "https://images.unsplash.com/photo-1790267462668-0519505ea776?auto=format&fit=crop&w=2000&q=85",
+          mobileImage: "",
           alt: "Everyday heavyweight cotton tee",
           eyebrow: "New Arrival",
           heading: "A Better Everyday\nStarts Here",

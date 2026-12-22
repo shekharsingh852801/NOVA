@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PlayIcon, ArrowIcon, ChevronIcon } from "./Icons.jsx";
+import { PlayIcon, ArrowIcon } from "./Icons.jsx";
 import { gsap, prefersReducedMotion, useMagnetic } from "../utils/motion.js";
 
 const fallbackLaunchSlides = [
@@ -41,6 +41,7 @@ export default function Hero({ onWatchVideo, content }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const firstSlide = {
     image: content?.image || "/hero-banner.jpg",
+    mobileImage: content?.mobileImage || "",
     alt: content?.alt || "Streetwear model in a dark hoodie against an urban background",
     eyebrow: content?.eyebrow || "New Drop",
     heading: content?.heading || "Modern Fits for a\nBetter Tomorrow",
@@ -100,14 +101,16 @@ export default function Hero({ onWatchVideo, content }) {
     <section id="top" className="hero" ref={sectionRef} aria-label="Homepage hero" aria-roledescription="carousel">
       <div className="hero__media" ref={mediaRef}>
         {slides.map((slide, index) => (
-          <img
-            className={`hero__image${activeIndex === index ? " hero__image--active" : ""}`}
-            key={`hero-image-${index}`}
-            src={slide.image}
-            alt={activeIndex === index ? slide.alt : ""}
-            aria-hidden={activeIndex !== index}
-            loading={activeIndex === index ? "eager" : "lazy"}
-          />
+          <picture className="hero__picture" key={`hero-image-${index}`}>
+            {slide.mobileImage && <source media="(max-width: 680px)" srcSet={slide.mobileImage} />}
+            <img
+              className={`hero__image${activeIndex === index ? " hero__image--active" : ""}`}
+              src={slide.image}
+              alt={activeIndex === index ? slide.alt : ""}
+              aria-hidden={activeIndex !== index}
+              loading={activeIndex === index ? "eager" : "lazy"}
+            />
+          </picture>
         ))}
       </div>
       <div className="hero__scrim" aria-hidden="true" />
@@ -122,9 +125,6 @@ export default function Hero({ onWatchVideo, content }) {
               </span>
             ))}
           </h1>
-          <p className="hero__subtext reveal-up stagger-2 is-revealed">
-            {currentSlide.description}
-          </p>
           <div className="hero__actions reveal-up stagger-3 is-revealed">
             <a ref={ctaRef} href={currentSlide.primaryHref} className="btn btn--light btn--magnetic">
               {currentSlide.primaryLabel} <ArrowIcon />
@@ -140,14 +140,6 @@ export default function Hero({ onWatchVideo, content }) {
       </div>
 
       <div className="hero__controls" role="group" aria-label="Hero banner controls">
-        <button
-          className="hero__control"
-          type="button"
-          aria-label="Previous banner"
-          onClick={() => setActiveSlide((activeIndex - 1 + slides.length) % slides.length)}
-        >
-          <ChevronIcon direction="left" />
-        </button>
         <div className="hero__indicators" role="group" aria-label="Choose a banner">
           {slides.map((slide, index) => (
             <button
@@ -160,14 +152,6 @@ export default function Hero({ onWatchVideo, content }) {
             />
           ))}
         </div>
-        <button
-          className="hero__control"
-          type="button"
-          aria-label="Next banner"
-          onClick={() => setActiveSlide((activeIndex + 1) % slides.length)}
-        >
-          <ChevronIcon direction="right" />
-        </button>
       </div>
 
       <div className="hero__scroll" aria-hidden="true">
