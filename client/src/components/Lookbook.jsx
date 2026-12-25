@@ -5,7 +5,7 @@ import SplitHeading from "./SplitHeading.jsx";
 import { gsap, prefersReducedMotion, useMagnetic } from "../utils/motion.js";
 
 export default function Lookbook({ onShopLook, content }) {
-  const images = content?.images || lookbookImages.map((src, index) => ({ src, alt: `NOVA lookbook style ${index + 1}` }));
+  const images = content?.images || lookbookImages.map((src, index) => ({ src, alt: `ÉLVERA lookbook style ${index + 1}` }));
   const sectionRef = useRef(null);
   const stripRef = useRef(null);
   const ctaRef = useRef(null);
@@ -37,7 +37,7 @@ export default function Lookbook({ onShopLook, content }) {
         <p className="eyebrow eyebrow--dark reveal-up">{content?.eyebrow || "Style Inspiration"}</p>
         <SplitHeading className="section-heading section-heading--dark">{content?.heading || "Our Lookbook"}</SplitHeading>
         <p className="lookbook__copy reveal-up stagger-2">
-          {content?.description || "Real people. Real style. See how our community styles NOVA in everyday life."}
+          {content?.description || "Real people. Real style. See how our community styles ÉLVERA in everyday life."}
         </p>
         <button type="button" ref={ctaRef} onClick={onShopLook} className="btn btn--dark btn--magnetic reveal-up stagger-3">
           {content?.buttonLabel || "View Lookbook"} <ArrowIcon />

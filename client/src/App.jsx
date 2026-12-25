@@ -56,6 +56,18 @@ function currentRoute() {
   return window.location.hash.startsWith("#/") ? window.location.hash.slice(2) : "";
 }
 
+function replaceHomepageBrand(content, field = "") {
+  if (typeof content === "string") {
+    if (/id|slug|href|url|image|src|handle/i.test(field)) return content;
+    return field === "tagline" ? "ELEGANCE X VERSTALITY" : content.replaceAll("NOVA", "ÉLVERA");
+  }
+  if (Array.isArray(content)) return content.map((value) => replaceHomepageBrand(value, field));
+  if (content && typeof content === "object") {
+    return Object.fromEntries(Object.entries(content).map(([key, value]) => [key, replaceHomepageBrand(value, key)]));
+  }
+  return content;
+}
+
 function Storefront() {
   const { products, productsLoading, cart, cartCount, wishlist, addToCart, updateQuantity, saveOrder, orders, replaceOrders, replaceCart, toast } = useStore();
   const [customer, setCustomer] = useState(() => {
@@ -83,7 +95,7 @@ function Storefront() {
   useEffect(() => { initAnalytics(); }, []);
 
   const metaByRoute = {
-    "": { title: "NOVA — Modern Fits for a Better Tomorrow", description: "Considered streetwear made from sustainable fabrics. Free shipping over $75, easy 30-day returns." },
+    "": { title: "ÉLVERA — Modern Fits for a Better Tomorrow", description: "Considered streetwear made from sustainable fabrics. Free shipping over $75, easy 30-day returns." },
     shop: { title: "Shop All — NOVA", description: "Browse every NOVA piece — tops, bottoms, outerwear and accessories." },
     sale: { title: "Sale — NOVA", description: "Seasonal markdowns on NOVA essentials. Limited sizes." },
     collections: { title: "Collections — NOVA", description: "Explore NOVA collections and curated edits." },
@@ -122,7 +134,7 @@ function Storefront() {
       ? fetchHomepagePreview(homepagePreviewToken)
       : fetchHomepage();
     loadHomepage.then((result) => {
-      if (active) setHomepageContent(result.content);
+      if (active) setHomepageContent(replaceHomepageBrand(result.content));
     }).catch((error) => {
       if (!active) return;
       if (homepagePreviewToken) {

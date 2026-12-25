@@ -2,7 +2,7 @@ const image = (id, width = 900) => `https://images.unsplash.com/${id}?auto=forma
 
 export const defaultHomepageContent = {
   footer: {
-    tagline: "Better Style. A Brighter Tomorrow.",
+    tagline: "ELEGANCE X VERSTALITY",
     instagramHandle: "",
     instagramUrl: "",
     facebookUrl: "",
@@ -13,7 +13,7 @@ export const defaultHomepageContent = {
     supportPhone: "",
     newsletterHeading: "Join our community",
     newsletterDescription: "Get exclusive updates and offers",
-    copyright: "© 2026 NOVA. All rights reserved.",
+    copyright: "© 2026 ÉLVERA. All rights reserved.",
     links: [
       { group: "Shop", label: "New Arrivals", href: "shop?edit=new-arrivals" },
       { group: "Shop", label: "Men", href: "shop?category=Men" },
@@ -124,7 +124,7 @@ export const defaultHomepageContent = {
       alt: "Two friends in casual streetwear sharing a bench",
       eyebrow: "Our Story",
       heading: "More Than Just Clothing",
-      description: "We started NOVA with a simple belief — that what you wear should mean something. Our designs are inspired by real people, real stories and a better future.",
+      description: "We started ÉLVERA with a simple belief — that what you wear should mean something. Our designs are inspired by real people, real stories and a better future.",
       buttonLabel: "Our Journey",
       buttonHref: "#/about",
       stats: [
@@ -167,7 +167,7 @@ export const defaultHomepageContent = {
       enabled: true,
       eyebrow: "Style Inspiration",
       heading: "Our Lookbook",
-      description: "Real people. Real style. See how our community styles NOVA in everyday life.",
+      description: "Real people. Real style. See how our community styles ÉLVERA in everyday life.",
       buttonLabel: "View Lookbook",
       images: [
         image("photo-1618920127003-86312e46397d", 600),
@@ -175,7 +175,7 @@ export const defaultHomepageContent = {
         image("photo-1629131678696-0b56fe341b74", 600),
         image("photo-1600599067176-1f47e3b6fe47", 600),
         image("photo-1588850561407-ed78c282e89b", 600),
-      ].map((src, index) => ({ src, alt: `NOVA lookbook style ${index + 1}` })),
+      ].map((src, index) => ({ src, alt: `ÉLVERA lookbook style ${index + 1}` })),
     },
     {
       id: "newsletter",
