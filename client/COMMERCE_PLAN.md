@@ -1,8 +1,8 @@
-# NOVA Commerce Delivery Plan
+# ÉLVERA Commerce Delivery Plan
 
 ## Experience principles
 
-- Keep the current NOVA editorial identity: charcoal, off-white, large imagery,
+- Keep the current ÉLVERA editorial identity: charcoal, off-white, large imagery,
   restrained transitions, and the existing homepage composition.
 - Make shopping routes usable with keyboard, touch, and pointer input, and keep
   local state resilient when browser storage is unavailable.
@@ -44,12 +44,12 @@
   transaction, and supports lookup by order number plus checkout email.
 - Without an API URL, checkout and tracking use browser-persisted demo orders.
 - Cash-on-delivery choices only record a pending payment method; no payment is
-  processed by NOVA.
+  processed by ÉLVERA.
 
 ### 4. Editorial and account surfaces — implemented as local content
 
 - Collection index and cinematic collection detail pages with product edits.
-- Journal index and article views, NOVA story, contact form, and account profile,
+- Journal index and article views, ÉLVERA story, contact form, and account profile,
   size preference, saved-address editor, order, wishlist, and request views.
 - Existing homepage sections remain in place and lead into the new store views.
 
@@ -63,10 +63,10 @@
   order emails. Configure SQLite backups, WAL checkpoints, and file permissions
   for the deployment environment.
 - Connect a PCI-compliant payment provider and verify success, failure, refund,
-  and webhook flows. Never store card details in NOVA application storage.
+  and webhook flows. Never store card details in ÉLVERA application storage.
 - Back-in-stock and contact requests persist through the API when configured;
   connect a transactional email provider to deliver and process them.
-- Supply an approved NOVA brand film URL through `VITE_BRAND_FILM_URL`.
+- Supply an approved ÉLVERA brand film URL through `VITE_BRAND_FILM_URL`.
 - Add analytics/consent controls, privacy/terms/shipping/returns content reviewed
   for the launch region, monitoring, rate limits, and operational alerting.
 - Run API integration, accessibility, cross-browser, image performance, and

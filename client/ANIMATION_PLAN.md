@@ -1,4 +1,4 @@
-# NOVA — Homepage & Animation Plan
+# ÉLVERA — Homepage & Animation Plan
 
 Premium dark fashion aesthetic: Fraunces (display) + Inter (body), black / cream / olive palette.
 All motion must respect `prefers-reduced-motion` and stay 60fps (transform/opacity/clip-path only).
@@ -22,7 +22,7 @@ All motion must respect `prefers-reduced-motion` and stay 60fps (transform/opaci
 | Platform | Reveal system fallback for embedded webviews where IntersectionObserver/rAF never fire (rect-based sweep on scroll/resize/interval) | App.jsx |
 | Hero / Lookbook / Sustainability | GSAP ScrollTrigger scroll-scrubs — hero media drift + content fade, lookbook strip drift, sustainability bg parallax (replaces rAF hero parallax) | gsap/ScrollTrigger via `utils/motion.js` |
 | All homepage sections | SplitHeading — word-level mask reveals with 55ms stagger (7 section h2s) | `SplitHeading.jsx` |
-| Footer | NOVA wordmark mask reveal + top-column stagger + bottom fade (all routes) | Footer.jsx + CSS |
+| Footer | ÉLVERA wordmark mask reveal + top-column stagger + bottom fade (all routes) | Footer.jsx + CSS |
 | CTAs | Magnetic pointer-follow on 4 homepage buttons (Hero, Category, Lookbook, Brand Story) | `useMagnetic` hook |
 | Marquee | Scroll-velocity boost — GSAP-driven timeScale 1→4x with scroll speed, decays back | FeatureBar.jsx |
 | Category cards | Cursor-follow image parallax (±5px CSS vars) composed with hover zoom | CategoryGrid.jsx |

@@ -1,8 +1,11 @@
-# NOVA — Fashion Commerce Storefront
+# ÉLVERA — Fashion Commerce Storefront
 
-An editorial NOVA fashion storefront built with React, Express, and SQLite. The
+An editorial ÉLVERA fashion storefront built with React, Express, and SQLite. The
 client includes an offline-friendly local preview; order and support persistence
 are enabled when the API is configured.
+
+**Live storefront:** [elveraclothing.vercel.app](https://elveraclothing.vercel.app)
+**Tagline:** ELEGANCE X VERSTALITY
 
 - `client/` — React 18 + Vite storefront with responsive shop, product, cart,
   wishlist, checkout, tracking, collection, journal, and account views.
@@ -99,7 +102,7 @@ npm run dev                 # starts Vite dev server on http://localhost:5173
 
 Open http://localhost:5173. `VITE_API_URL` points to the local SQLite API to
 persist checkout, tracking, contact, and back-in-stock requests. Set
-`VITE_BRAND_FILM_URL` to an approved NOVA video URL to enable film playback.
+`VITE_BRAND_FILM_URL` to an approved ÉLVERA video URL to enable film playback.
 
 ### 3. Admin and homepage content
 
@@ -114,7 +117,8 @@ storefront.
 
 Set `VITE_API_URL` in both frontend applications to the API's `/api` URL when
 the API is not running on the default host. For previewing drafts on a deployed
-storefront, set `VITE_STOREFRONT_URL` in the admin app to its public base URL.
+storefront, set `VITE_STOREFRONT_URL` in the admin app to
+`https://elveraclothing.vercel.app`.
 Preview links expire after 15 minutes.
 
 ## Commerce API
