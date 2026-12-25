@@ -147,7 +147,7 @@ export default function Navbar({ customer, content, onLogout, cartCount = 0, wis
   return (
     <header ref={navbarRef} className={`navbar ${transparent ? "navbar--overlay" : "navbar--solid"} ${transparent && scrolled ? "navbar--scrolled" : ""}`}>
       <div className="navbar__inner">
-        <a href={`#/${homePath}`} className="navbar__logo" onClick={(event) => followLink(event, homePath)}>{content?.brandLabel || "NOVA"}</a>
+        <a href={`#/${homePath}`} className="navbar__logo" onClick={(event) => followLink(event, homePath)}>{content?.brandLabel || "ÉLVERA"}</a>
         <nav className="navbar__links" aria-label="Primary">
           <a href={`#/${homePath}`} className={`navbar__link ${isRouteActive(route, homePath.split("?")[0] || "home") ? "is-active" : ""}`} aria-current={isRouteActive(route, homePath.split("?")[0] || "home") ? "page" : undefined} onClick={(event) => followLink(event, homePath)}>{content?.homeLabel || "Home"}</a>
           <div className="navbar__shop-wrap" onMouseEnter={openShop} onMouseLeave={closeShopSoon} onFocus={openShop} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setShopOpen(false); }}>
@@ -173,8 +173,8 @@ export default function Navbar({ customer, content, onLogout, cartCount = 0, wis
           <button type="button" className="navbar__icon-btn navbar__icon-btn--bag" aria-label={`Bag, ${cartCount} items`} onClick={openCart}><BagIcon /><span className="navbar__badge">{cartCount}</span></button>
           <button ref={menuTriggerRef} type="button" className="navbar__icon-btn navbar__menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="nova-mobile-menu" onClick={() => { setShopOpen(false); setAccountOpen(false); setMenuOpen((value) => !value); }}>{menuOpen ? <CloseIcon /> : <MenuIcon />}</button>
         </div>
-        {accountOpen && <div id="nova-account-menu" className="account-menu" role="region" aria-label="NOVA account access">
-          <p className="eyebrow eyebrow--dark">Your NOVA</p>
+        {accountOpen && <div id="nova-account-menu" className="account-menu" role="region" aria-label="ÉLVERA account access">
+          <p className="eyebrow eyebrow--dark">Your ÉLVERA</p>
           {customer ? (
             <>
               <h2>Welcome, {customer.name.split(" ")[0]}.</h2>
@@ -197,7 +197,7 @@ export default function Navbar({ customer, content, onLogout, cartCount = 0, wis
       </div>
       {menuOpen && <div className="mobile-nav-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setMenuOpen(false)}>
         <nav ref={mobileDialogRef} id="nova-mobile-menu" className="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation" tabIndex={-1}>
-          <div className="mobile-nav__head"><a href={`#/${homePath}`} className="navbar__logo" onClick={(event) => followLink(event, homePath)}>{content?.brandLabel || "NOVA"}</a><button type="button" className="icon-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}><CloseIcon /></button></div>
+          <div className="mobile-nav__head"><a href={`#/${homePath}`} className="navbar__logo" onClick={(event) => followLink(event, homePath)}>{content?.brandLabel || "ÉLVERA"}</a><button type="button" className="icon-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}><CloseIcon /></button></div>
           <a ref={mobileFirstRef} href={`#/${homePath}`} className="mobile-nav__link" onClick={(event) => followLink(event, homePath)}>{content?.homeLabel || "Home"}</a>
           <button type="button" className="mobile-nav__link mobile-nav__shop" aria-expanded={shopOpen} aria-controls="nova-mobile-shop" onClick={() => setShopOpen((open) => !open)}>{content?.shopLabel || "Shop"} <span>{shopOpen ? "−" : "+"}</span></button>
           <div id="nova-mobile-shop" className={`mobile-nav__subnav ${shopOpen ? "is-open" : ""}`} aria-hidden={!shopOpen}>
@@ -207,7 +207,7 @@ export default function Navbar({ customer, content, onLogout, cartCount = 0, wis
           <a href={`#/${journalPath}`} className="mobile-nav__link" onClick={(event) => followLink(event, journalPath)}>{content?.journalLabel || "Journal"}</a>
           <a href={`#/${aboutPath}`} className="mobile-nav__link" onClick={(event) => followLink(event, aboutPath)}>{content?.aboutLabel || "About"}</a>
           <div className="mobile-nav__secondary"><button type="button" onClick={showAccount}>Account</button><a href="#/wishlist" onClick={(event) => followLink(event, "wishlist")}>Wishlist{wishlistCount ? ` (${wishlistCount})` : ""}</a><a href="#/contact" onClick={(event) => followLink(event, "contact")}>Support</a></div>
-          <button type="button" className="mobile-nav__search" onClick={goToSearch}><SearchIcon /> Search NOVA</button>
+          <button type="button" className="mobile-nav__search" onClick={goToSearch}><SearchIcon /> Search ÉLVERA</button>
         </nav>
       </div>}
       <nav className="mobile-bottom-nav" aria-label="Quick navigation">

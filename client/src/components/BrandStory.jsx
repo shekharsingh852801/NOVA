@@ -79,7 +79,7 @@ export default function BrandStory({ content }) {
           <p className="eyebrow eyebrow--light reveal-up">{content?.eyebrow || "Our Story"}</p>
           <SplitHeading className="section-heading section-heading--light">{content?.heading || "More Than Just Clothing"}</SplitHeading>
           <p className="brand-story__copy reveal-up stagger-2">
-            {content?.description || "We started NOVA with a simple belief — that what you wear should mean something. Our designs are inspired by real people, real stories and a better future."}
+            {content?.description || "We started ÉLVERA with a simple belief — that what you wear should mean something. Our designs are inspired by real people, real stories and a better future."}
           </p>
           <a ref={ctaRef} href={content?.buttonHref || "#/about"} className="btn btn--light btn--magnetic reveal-up stagger-3">
             {content?.buttonLabel || "Our Journey"} <ArrowIcon />

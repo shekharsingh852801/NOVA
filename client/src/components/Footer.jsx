@@ -66,11 +66,11 @@ export default function Footer({ content }) {
   return (
     <footer className="footer">
       <div className="footer__top">
-        <div className="footer__watermark" role="img" aria-label="ÈLVERA">
-          <span aria-hidden="true">ÈLVERΛ</span>
+        <div className="footer__watermark" role="img" aria-label="ÉLVERA">
+          <span aria-hidden="true">ÉLVERA</span>
         </div>
         <div className="footer__brand reveal-up">
-          <p className="footer__logo reveal-mask"><span className="footer__logo-inner">NOVA</span></p>
+          <p className="footer__logo reveal-mask"><span className="footer__logo-inner">ÉLVERA</span></p>
           <p className="footer__tagline">{content?.tagline || "Better Style. A Brighter Tomorrow."}</p>
           <div className="footer__socials">
             {socials.map((s) => {
@@ -113,7 +113,7 @@ export default function Footer({ content }) {
       </div>
 
       <div className="footer__bottom reveal-up">
-        <p>{content?.copyright || "© 2026 NOVA. All rights reserved."}</p>
+        <p>{content?.copyright || "© 2026 ÉLVERA. All rights reserved."}</p>
         <div className="footer__bottom-links">
           {(content?.legalLinks || [
             { label: "Privacy Policy", href: "policy/privacy" },
