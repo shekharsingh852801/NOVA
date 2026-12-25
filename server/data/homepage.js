@@ -2,7 +2,7 @@ const image = (id, width = 900) => `https://images.unsplash.com/${id}?auto=forma
 
 export const defaultHomepageContent = {
   footer: {
-    tagline: "Better Style. A Brighter Tomorrow.",
+    tagline: "ELEGANCE X VERSTALITY",
     instagramHandle: "",
     instagramUrl: "",
     facebookUrl: "",

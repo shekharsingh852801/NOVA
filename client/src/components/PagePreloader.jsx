@@ -172,7 +172,7 @@ export default function PagePreloader() {
       <div className="page-preloader__panel page-preloader__panel--charcoal" aria-hidden="true" />
       <div className="page-preloader__panel page-preloader__panel--primary" aria-hidden="true" />
       <span className="page-preloader__brand" aria-hidden="true">ÉLVERA</span>
-      <span className="page-preloader__tagline" aria-hidden="true">Considered style, made to move.</span>
+      <span className="page-preloader__tagline" aria-hidden="true">ELEGANCE X VERSTALITY</span>
     </div>
   );
 }

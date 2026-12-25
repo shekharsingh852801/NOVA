@@ -58,7 +58,8 @@ function currentRoute() {
 
 function replaceHomepageBrand(content, field = "") {
   if (typeof content === "string") {
-    return /id|slug|href|url|image|src|handle/i.test(field) ? content : content.replaceAll("NOVA", "ÉLVERA");
+    if (/id|slug|href|url|image|src|handle/i.test(field)) return content;
+    return field === "tagline" ? "ELEGANCE X VERSTALITY" : content.replaceAll("NOVA", "ÉLVERA");
   }
   if (Array.isArray(content)) return content.map((value) => replaceHomepageBrand(value, field));
   if (content && typeof content === "object") {

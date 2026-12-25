@@ -71,7 +71,7 @@ export default function Footer({ content }) {
         </div>
         <div className="footer__brand reveal-up">
           <p className="footer__logo reveal-mask"><span className="footer__logo-inner">ÉLVERA</span></p>
-          <p className="footer__tagline">{content?.tagline || "Better Style. A Brighter Tomorrow."}</p>
+          <p className="footer__tagline">{content?.tagline || "ELEGANCE X VERSTALITY"}</p>
           <div className="footer__socials">
             {socials.map((s) => {
               const href = s.href || socialUrls[s.label];
